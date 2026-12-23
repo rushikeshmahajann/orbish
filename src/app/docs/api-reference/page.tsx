@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { PropsTable } from "@/components/docs/PropsTable";
@@ -6,10 +7,11 @@ import { A, C, DocHeader, DocPage, H2, P } from "@/components/docs/Prose";
 import { ORB_STATES } from "@/lib/orbs";
 import { COMMON_PROPS } from "@/lib/orb-docs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "API Reference",
   description: "ThinkingOrb, OrbLoader and ShimmerText, their props and their TypeScript types.",
-};
+  path: "/docs/api-reference",
+});
 
 const STATES = Object.keys(ORB_STATES);
 

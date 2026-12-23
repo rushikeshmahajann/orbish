@@ -11,6 +11,7 @@ import {
   paramRows,
 } from "@/lib/orb-docs";
 import { REPO } from "@/lib/socials";
+import { pageMetadata } from "@/lib/site";
 import {
   REGISTRY_CORE,
   orbWrapperSource,
@@ -41,7 +42,14 @@ type Props = { params: Promise<{ state: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state } = await params;
   if (!isState(state)) return {};
-  return { title: orbTitle(state), description: orbDescription(state) };
+  // "Searching orb · orbish": the bare state name alone says little in a search result or a link preview.
+  return pageMetadata({
+    title: `${orbTitle(state)} orb`,
+    description: `${orbDescription(state)} The ${state} thinking-state orb for React, one copy-paste install with the shadcn CLI.`,
+    path: `/orbs/${state}`,
+    // This orb's own card, from opengraph-image.tsx / twitter-image.tsx beside this page.
+    imageBase: `/orbs/${state}`,
+  });
 }
 
 function Section({

@@ -12,15 +12,39 @@ import { Footer } from "@/components/Footer";
 import { OrbInstallButton } from "@/components/OrbInstallButton";
 import { registryOrigin } from "@/lib/registry";
 import { SiteNav } from "@/components/SiteNav";
+import { SITE } from "@/lib/site";
 
 // The whole set, straight from the state map the engine ships, so the landing
 // page can never fall behind the library.
 const STATES = Object.keys(ORB_STATES) as OrbState[];
 const TOTAL = STATES.length;
 
+// Structured data for search engines: the site, and the library it ships.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: SITE.name, url: SITE.url, description: SITE.description },
+    {
+      "@type": "SoftwareSourceCode",
+      name: SITE.name,
+      description: SITE.description,
+      url: SITE.url,
+      codeRepository: SITE.repo,
+      programmingLanguage: ["TypeScript", "React"],
+      keywords: SITE.keywords.join(", "),
+      author: { "@type": "Person", name: SITE.author.name, url: SITE.author.url },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <PackageManagerProvider>
+      <script
+        type="application/ld+json"
+        // Escaping "<" keeps the JSON from closing the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       {/* data-theme="dark": the landing is dark-only, and this is what the
             `dark:` variant and the ShimmerText highlight key off. */}
       <main

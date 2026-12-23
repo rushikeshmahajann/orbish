@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { Callout } from "@/components/docs/Callout";
 import { A, C, DocPage, H2, P, Strong } from "@/components/docs/Prose";
 import { ORB_STATES, ThinkingOrb, type OrbState } from "@/lib/orbs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Introduction",
-  description: "What orbish is and what it gives you.",
-};
+  description: "What orbish is: thinking-state orbs for React, drawn as shaded 3D dots on one canvas engine and installed with the shadcn CLI.",
+  path: "/docs",
+});
 
 const TOTAL = Object.keys(ORB_STATES).length;
 

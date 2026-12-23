@@ -1,29 +1,49 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { NavHistory } from "@/components/NavHistory";
-import { registryOrigin } from "@/lib/registry";
-import { ORB_STATES } from "@/lib/orbs/config";
+import { SITE } from "@/lib/site";
 
 // Geist is the sans face and backs --font-sans, so `font-sans` resolves to it.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-const TOTAL = Object.keys(ORB_STATES).length;
-const DESCRIPTION = `${TOTAL} thinking-state loaders for React: dotted 3D orbs drawn on one canvas engine, one per state your agent can be in. Install with the shadcn CLI — the code is yours.`;
-
 export const metadata: Metadata = {
-  // Absolute URLs for the OpenGraph image etc. Same origin the registry uses.
-  metadataBase: new URL(registryOrigin()),
+  // Absolute URLs for the share images, canonicals and sitemap. Same origin
+  // the registry bakes into its install commands.
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "orbish — thinking orbs for React",
+    default: SITE.title,
     // Child routes set just their own name: "Docs · orbish".
-    template: "%s · orbish",
+    template: `%s · ${SITE.name}`,
   },
-  description: DESCRIPTION,
-  openGraph: { title: "orbish", description: DESCRIPTION, type: "website", siteName: "orbish" },
-  twitter: { card: "summary_large_image", title: "orbish", description: DESCRIPTION },
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [...SITE.keywords],
+  authors: [SITE.author],
+  creator: SITE.author.name,
+  publisher: SITE.author.name,
+  category: "technology",
+  alternates: { canonical: "/" },
+  // The share image comes from app/opengraph-image.tsx and twitter-image.tsx.
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: { card: "summary_large_image", creator: SITE.twitter, title: SITE.title, description: SITE.description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  // Icons come from app/icon.tsx and app/apple-icon.tsx; the manifest from app/manifest.ts.
+};
+
+export const viewport: Viewport = {
+  // The site is dark-only: the browser chrome and form controls match --bg.
+  themeColor: SITE.background,
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

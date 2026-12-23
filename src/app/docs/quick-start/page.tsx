@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { LiveOrb, LiveOrbGrid } from "@/components/docs/LiveOrb";
@@ -6,10 +7,11 @@ import { Example } from "@/components/docs/Example";
 import { A, C, DocHeader, DocPage, H2, P } from "@/components/docs/Prose";
 import { ORB_STATES } from "@/lib/orbs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Quick Start",
   description: "Your first orb on screen in under a minute, in Next.js or Vite.",
-};
+  path: "/docs/quick-start",
+});
 
 const TOTAL = Object.keys(ORB_STATES).length;
 

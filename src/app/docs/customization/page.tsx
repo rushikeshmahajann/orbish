@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Example } from "@/components/docs/Example";
 import { Callout } from "@/components/docs/Callout";
 import { LiveOrb, LiveOrbGrid } from "@/components/docs/LiveOrb";
 import { A, C, DocHeader, DocPage, H2, P } from "@/components/docs/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Customization",
   description: "Change an orb's colour, size, speed, dot size and density, and tune each orb's own settings.",
-};
+  path: "/docs/customization",
+});
 
 export default function CustomizationPage() {
   return (

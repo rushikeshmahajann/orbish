@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { PackageTabs } from "@/components/docs/PackageTabs";
 import { Callout } from "@/components/docs/Callout";
@@ -6,10 +7,11 @@ import { A, C, DocHeader, DocPage, H2, P, Strong } from "@/components/docs/Prose
 import { ORB_STATES } from "@/lib/orbs";
 import { registryOrigin } from "@/lib/registry";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Installation",
   description: "Add orbish to your project with the shadcn CLI: everything, or one orb at a time.",
-};
+  path: "/docs/installation",
+});
 
 const TOTAL = Object.keys(ORB_STATES).length;
 
