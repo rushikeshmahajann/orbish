@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Callout } from "@/components/docs/Callout";
-import { PlaygroundCard } from "@/components/docs/PlaygroundCard";
 import { A, C, DocPage, H2, P, Strong } from "@/components/docs/Prose";
 import { ORB_STATES, ThinkingOrb, type OrbState } from "@/lib/orbs";
 
@@ -57,8 +56,6 @@ export default function IntroductionPage() {
             <p className="text-sm leading-6 text-white/45">{f.desc}</p>
           </div>
         ))}
-        {/* Spans both columns, under the six feature tiles. */}
-        <PlaygroundCard />
       </div>
 
       <Callout type="tip">

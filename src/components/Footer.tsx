@@ -31,9 +31,9 @@ export function Footer() {
           <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
             <p className="max-w-xs font-display text-sm text-white/40">
               Built by{" "}
-              {/* Hovering the name floats a photo above the cursor. 120×134 keeps
-                  the source's 474×531 aspect. */}
-              <HoverPhotoLink href="https://rushikeshmahajan.com" src="/images/rushikesh-hover.jpg" width={120} height={134}>
+              {/* Hovering the name floats a photo above the cursor. 120×120 keeps
+                  the source's square 736×736 aspect. */}
+              <HoverPhotoLink href="https://rushikeshmahajan.com" src="/images/rushikesh-hover-goat.jpg" width={120} height={120}>
                 Rushikesh Mahajan
               </HoverPhotoLink>
               . Copy the code, it&apos;s yours.
@@ -57,9 +57,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="order-first flex items-center justify-center md:order-none">
-            {/* One fixed size for now: the placeholder icon sizes its inner orb
-                from `size`, so a CSS override would not shrink the canvas. */}
-            <OrbishIcon size={200} />
+            <OrbishIcon size={240} />
           </div>
           {LINKS.length > 0 ? (
             <nav aria-label="Footer" className="flex justify-center gap-6 pt-1 text-sm md:flex-col md:items-end md:gap-5">

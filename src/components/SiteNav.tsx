@@ -13,7 +13,7 @@ import { OrbishIcon } from "./OrbishIcon";
 export function SiteNav({ className }: { className?: string }) {
   return (
     <nav aria-label="Main" className={cn("flex items-center justify-between px-6 md:px-10", className)}>
-      <Link href="/" className="rounded-[20.3125%] outline-none focus-visible:ring-2 focus-visible:ring-white/40">
+      <Link href="/" className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40">
         <OrbishIcon size={32} />
       </Link>
       <div className="flex items-center gap-2">
