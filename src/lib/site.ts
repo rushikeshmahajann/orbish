@@ -9,7 +9,7 @@ const TOTAL = Object.keys(ORB_STATES).length;
 export const SITE = {
   name: "orbish",
   /** The default <title>, and the headline of the share image. */
-  title: "orbish — thinking orbs for React",
+  title: "orbish — what your agent should look like while it thinks",
   tagline: `${TOTAL} thinking-state orbs for React`,
   description: `${TOTAL} thinking-state loaders for React: dotted 3D orbs drawn on one canvas engine, one per state your agent can be in. Install with the shadcn CLI — the code is yours.`,
   /** Absolute origin; the same one the registry bakes into its install commands. */
